@@ -70,16 +70,16 @@ class Rail {
     this.t = setTimeout(next, this.on === null ? 1100 : 3000);
   }
   paint(i) {
-    const p = this.p[i]; p.b.style.transform = `translate3d(${(p.x - 100 * this.u).toFixed(2)}px,0,0)`; p.sw.style.transform = `rotate(${p.s.toFixed(3)}deg)`;
+    const p = this.p[i]; p.b.style.transform = `translate(${(p.x - 100 * this.u).toFixed(2)}px,0)`; p.sw.style.transform = `rotate(${p.s.toFixed(3)}deg)`;
     const d = clamp(-4, 4, -p.vs * .018); if (p.a !== p.pa || d !== p.d) { face(p.fr, p.a, d); p.pa = p.a; p.d = d; } // the cloth lags a little behind the hanger
     if (p.tg) p.tg.style.transform = `rotate(${(-9 + p.t).toFixed(2)}deg)`;
   }
   kick() {
     if (still) { this.p.forEach((p, i) => { p.x = p.tx; p.a = p.ta; this.paint(i); }); return; }
-    if (!this.raf) { this.last = 0; this.raf = requestAnimationFrame((t) => this.step(t)); }
+    if (!this.raf) { this.el.classList.add('run'); this.last = 0; this.raf = requestAnimationFrame((t) => this.step(t)); }
   }
   step(now) {
-    if (!this.near) { this.raf = 0; this.p.forEach((p, i) => { p.x = p.tx; p.a = p.ta; p.s = p.vs = p.v = p.va = p.t = p.vt = 0; this.paint(i); }); return; } // off the screen: rest
+    if (!this.near) { this.raf = 0; this.el.classList.remove('run'); this.p.forEach((p, i) => { p.x = p.tx; p.a = p.ta; p.s = p.vs = p.v = p.va = p.t = p.vt = 0; this.paint(i); }); return; } // off the screen: rest
     const P = this.p, n = P.length, u = this.u, dt = (this.last ? Math.min(.034, (now - this.last) / 1000) : 1 / 60) / 2; this.last = now; let busy = this.drag >= 0 || now < this.free;
     for (let k = 0; k < 2; k++) {
       const slow = this.away || now < this.soft; P.forEach((p, i) => {
@@ -102,7 +102,7 @@ class Rail {
       this.paint(i);
     });
     if (busy) this.raf = requestAnimationFrame((t) => this.step(t));
-    else { this.raf = 0; P.forEach((p, i) => { p.x = p.tx; p.a = p.ta; p.s = p.vs = p.v = p.va = p.t = p.vt = 0; this.paint(i); }); }
+    else { this.raf = 0; this.el.classList.remove('run'); P.forEach((p, i) => { p.x = p.tx; p.a = p.ta; p.s = p.vs = p.v = p.va = p.t = p.vt = 0; this.paint(i); }); }
   }
   at(e) { const r = this.stage.getBoundingClientRect(), x = (e.clientX - r.left) * this.w / r.width; let best = null, d = 1e9; this.p.forEach((p, i) => { const q = Math.abs(x - p.x); if (q < (foot(p.a) / 2 + 8) * this.u && q < d) { best = i; d = q; } }); return best; }
   down(e) { if (e.button) return; this.hit = -1; this.g = { i: this.at(e), x: e.clientX, y: e.clientY, lx: e.clientX, lt: e.timeStamp, v: 0, k: e.pointerType }; }
@@ -179,7 +179,7 @@ if (!still) { // once, when the page opens: the line under the name is drawn and
 /* ---------- home: tops and trousers on two rows that move on their own ---------- */
 const mix = $('.mix'), ROWS = JSON.parse($('#rows').textContent); // picture, its height in pixels, name, code
 const at = { up: { v: 0, i: 0, y: 0 }, lo: { v: 0, i: 0, y: 166 } }, K = 3.6;
-for (const r in ROWS) ROWS[r].forEach((p) => { const m = new Image(720, p[1]); m.loading = 'lazy'; m.decoding = 'async'; m.src = `/img/${p[0]}.webp`; m.alt = ''; p.el = m; $(`[data-row=${r}]`).append(m); });
+for (const r in ROWS) ROWS[r].forEach((p) => { const m = new Image(720, p[1]); m.loading = 'lazy'; m.decoding = 'async'; m.alt = ''; p.el = m; $(`[data-row=${r}]`).append(m); });
 let split = 200;
 let M = null; function measureMix() {
   const w = mix.clientWidth, small = flat.matches, head = $('.mh'), top = small ? head.offsetTop + head.offsetHeight - 2 : Math.min(34, innerHeight * .04); if (!w) return;
@@ -190,7 +190,7 @@ function lay() {
   if (!M) return; const { small, top, u, gap, cx } = M;
   for (const r in ROWS) ROWS[r].forEach((p, i) => {
     const n = ROWS[r].length; let d = ((i - at[r].v) % n + n) % n; if (d > n / 2) d -= n; const far = Math.abs(d), hide = far > 1.75;
-    if (hide !== p.hide) { p.hide = hide; p.el.style.visibility = hide ? 'hidden' : ''; } if (hide) return;
+    if (far < 3.2 && !p.got && mix.classList.contains('live')) { p.got = true; p.el.src = `/img/${p[0]}.webp`; } if (hide !== p.hide) { p.hide = hide; p.el.style.visibility = hide ? 'hidden' : ''; } if (hide) return;
     const k = Math.min(far, 1), s = u / K * (1 - k * (r === 'up' ? .16 : .3)), z = k < .5 ? 1 : 0;
     p.el.style.transform = `translate3d(${(cx + d * gap - 360 * s).toFixed(2)}px,${(top + at[r].y * u + (r === 'lo' ? k * 74 * u : 0)).toFixed(2)}px,0) scale(${s.toFixed(4)})`;
     p.el.style.opacity = (clamp(0, 1, 1.75 - far) * (1 - .45 * k)).toFixed(3); if (z !== p.z) { p.z = z; p.el.style.zIndex = z; }
@@ -209,7 +209,10 @@ const drop = (e) => {
 };
 addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
 say(); new ResizeObserver(measureMix).observe(mix); document.fonts.ready.then(measureMix);
-new IntersectionObserver(([o]) => mix.classList.toggle('live', o.isIntersecting), { rootMargin: '30% 0px' }).observe(mix);
+new IntersectionObserver(([o]) => { mix.classList.toggle('live', o.isIntersecting); if (o.isIntersecting) lay(); }, { rootMargin: '60% 0px' }).observe(mix);
+
+/* ---------- collections: the outfits further down lie folded together and open up when you reach them ---------- */
+if (!still) { const open = new IntersectionObserver((list) => list.forEach((o) => { if (o.isIntersecting) { o.target.classList.remove('fold'); open.unobserve(o.target); } }), { threshold: .35 }); $$('.lay').forEach((l) => { l.classList.add('fold'); open.observe(l); }); }
 
 /* ---------- the menu: a highlight glides between the items, one panel slides and resizes to fit ---------- */
 const nav = $('.nav'), pan = $('.pan'), trig = $$('.menu button'), dur = still ? 0 : .42, ease = 'power3.out'; let opened = null, leave;
@@ -250,7 +253,7 @@ async function weather(yes, from) {
 }
 if ([11, 0, 1].includes(new Date().getMonth())) { frost.addEventListener('click', () => { menu(null); weather(!snow, frost); }); if (sessionStorage.winter) weather(true); } else frost.hidden = true;
 
-/* ---------- pages: /, /clothes, /clothes#tops, /season, /visit. Moving between them fades instead of loading again ---------- */
+/* ---------- pages: /, /clothes, /clothes#tops, /collections, /visit. Moving between them fades instead of loading again ---------- */
 history.scrollRestoration = 'manual';
 const pageOf = (u) => $(`[data-page="${u.pathname.replace(/\.html$|\/$/g, '').slice(1).replace(/^index$/, '') || 'main'}"]`);
 const places = new Map(JSON.parse(sessionStorage.places ?? '[]')); let page = $('[data-page]:not([hidden])'), key = history.state?.k ?? Date.now(); history.replaceState({ k: key }, '');

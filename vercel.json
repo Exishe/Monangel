@@ -6,6 +6,7 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [{ "source": "/season", "destination": "/collections", "permanent": false }],
   "headers": [
     {
       "source": "/(.*)",

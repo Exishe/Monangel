@@ -19,7 +19,8 @@ Everything the store sells and its addresses are in `src/store.json`.
 - **A piece of clothing** is one line under `products`: `picture`, `name`, `size`, `code`, `category`. Leave `size` or `code` empty (`""`) to hide it.
 - **Its two pictures** go in `static/img/`: `name.webp` on a hanger and `name_f.webp` lying flat, 720 pixels wide with a transparent background.
 - **`homeRails`** lists what hangs on the home page: tops on the first rail, bottoms on the second.
-- **`sets`** are the winter outfits, **`shops`** the addresses, hours and phones.
+- **`collections`** are the outfits on the collections page, in groups: `title`, the background `tint` (`sun`, `sky`, `petal` or `leaf`) and one to three `pieces` by their picture names, bottoms last.
+- **`shops`** are the addresses, hours and phones.
 
 The words on the pages are in `build.mjs`, the look in `src/site.css`, the movement in `src/site.js`.
 
