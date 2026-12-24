@@ -35,7 +35,7 @@ function menu() {
   const visit = store.shops.map((s) => `<div class="sp"><b>${s.address}</b><span>${s.hours}</span><a href="tel:${tel(s.phones[0])}">${s.phones[0]}</a></div>`).join('');
   const panel = (k, cls, body, all) => `<div class="in ${cls}" data-p="${k}">${body}<a class="all" href="/${k}">${all}</a></div>`;
   const tabs = [['clothes', 'Հագուստ'], ['season', 'Այս ձմեռ'], ['visit', 'Խանութները']];
-  return `<nav class="nav" aria-label="Գլխավոր ընտրացանկ"><a class="home" href="/" aria-label="Monangel, գլխավոր էջ">${NAME}</a><div class="menu"><i class="hl"></i>${tabs.map(([k, t]) => `<button type="button" data-m="${k}" aria-expanded="false" aria-controls="pan">${t}${DOWN}</button>`).join('')}</div>
+  return `<nav class="nav" aria-label="Գլխավոր ընտրացանկ"><a class="home" href="/" aria-label="Monangel, գլխավոր էջ">${NAME}</a><div class="menu"><i class="hl"></i>${tabs.map(([k, t]) => `<button type="button" data-m="${k}" aria-expanded="false" aria-controls="pan">${t}${DOWN}</button>`).join('')}</div><button class="frost" type="button" data-src="${winter}" aria-pressed="false" aria-label="Ձյուն և տոնական լույսեր" title="Ձյուն և տոնական լույսեր">${icon('M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9.2 3.4 12 6l2.8-2.6M9.2 20.6 12 18l2.8 2.6M3.2 10.7 6.8 9.6 6 6M20.8 13.3l-3.6 1.1.8 3.6M6 18l.8-3.6-3.6-1.1M18 6l-.8 3.6 3.6 1.1')}</button>
 <div class="pan" id="pan"><i class="hl"></i>${panel('clothes', 'g4', clothes, 'Տեսնել ամբողջ հագուստը')}${panel('season', 'g2', season, 'Բացել ձմեռվա էջը')}${panel('visit', '', visit, 'Տեսնել խանութները')}</div></nav>`;
 }
 const shops = store.shops.map((s) => `<address class="shop"><h3>${s.address}</h3><p>Երևան, ${s.hours}</p><p class="tel">${s.phones.map((t) => `<a href="tel:${tel(t)}">${t}</a>`).join('')}</p>
@@ -65,7 +65,7 @@ const rows = JSON.stringify({ up: pick('jackets', 'warm', 'tops'), lo: pick('spo
 
 rmSync('dist', { recursive: true, force: true }); mkdirSync('dist'); cpSync('static', 'dist', { recursive: true });
 const asset = (from, to) => { const t = read(from); writeFileSync(`dist/${to}`, t); return `/${to}?v=${createHash('sha256').update(t).digest('hex').slice(0, 10)}`; };
-const css = asset('src/site.css', 'site.css'), js = asset('src/site.js', 'site.js');
+const css = asset('src/site.css', 'site.css'), js = asset('src/site.js', 'site.js'), winter = asset('src/winter.js', 'winter.js');
 for (const [id, title, , , text] of PAGES) {
   const path = id === 'main' ? '/' : `/${id}`;
   const html = `<!DOCTYPE html>

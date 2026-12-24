@@ -43,3 +43,7 @@ Still to do first:
 ## Made with
 
 [GSAP](https://gsap.com) 3.15.1 (standard no-charge licence), [Lenis](https://github.com/darkroomengineering/lenis) 1.3.32 (MIT) and Montserrat arm (SIL Open Font License), all stored in this repository.
+
+## Snow and New Year lights
+
+The snowflake in the menu turns on snow and lights, and turns them off again. Its code is in `src/winter.js`, which visitors download only when they press it. The button shows by itself from December to February; the months are in `src/site.js` (search for `getMonth`).

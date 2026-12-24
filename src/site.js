@@ -242,6 +242,14 @@ nav.addEventListener('focusout', (e) => { if (opened && e.relatedTarget && !nav.
 document.addEventListener('pointerdown', (e) => { if (!nav.contains(e.target)) menu(null); }); resized.push(() => menu(null));
 pan.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') glide($('.hl', pan), e.target.closest('.in a')); }); pan.addEventListener('click', (e) => { if (e.target.closest('a[href^="/"]')) menu(null); });
 
+/* ---------- the snowflake: snow and New Year lights, only from December to February ---------- */
+const frost = $('.frost'); let snow = false, winter = null;
+async function weather(yes, from) {
+  if (yes === snow) return; snow = yes; frost.setAttribute('aria-pressed', yes); sessionStorage.winter = yes ? '1' : '';
+  try { winter ??= await import(frost.dataset.src); if (snow === yes) yes ? winter.start(from) : winter.stop(); } catch { snow = false; frost.setAttribute('aria-pressed', false); }
+}
+if ([11, 0, 1].includes(new Date().getMonth())) { frost.addEventListener('click', () => { menu(null); weather(!snow, frost); }); if (sessionStorage.winter) weather(true); } else frost.hidden = true;
+
 /* ---------- pages: /, /clothes, /clothes#tops, /season, /visit. Moving between them fades instead of loading again ---------- */
 history.scrollRestoration = 'manual';
 const pageOf = (u) => $(`[data-page="${u.pathname.replace(/\.html$|\/$/g, '').slice(1).replace(/^index$/, '') || 'main'}"]`);
