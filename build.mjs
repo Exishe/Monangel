@@ -4,7 +4,8 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 
 const read = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
 const store = JSON.parse(read('src/store.json')), LOGO = read('src/logo.svg').trim(), NAME = read('src/name.svg').trim();
-const host = process.env.SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '');
+const { SITE_URL, VERCEL_ENV, VERCEL_URL, VERCEL_PROJECT_PRODUCTION_URL } = process.env, onVercel = VERCEL_ENV === 'production' ? VERCEL_PROJECT_PRODUCTION_URL : VERCEL_URL;
+const host = SITE_URL ?? (onVercel ? `https://${onVercel}` : ''); // the full address, for the picture shown when somebody shares a link
 const PUBLIC = process.env.PUBLIC_LAUNCH === 'yes'; // until then search engines are asked to stay away
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
