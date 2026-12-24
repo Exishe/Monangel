@@ -1,0 +1,46 @@
+{
+ "categories": [
+  {"key": "jackets", "title": "Բաճկոններ", "picture": "navyzip_t"},
+  {"key": "warm", "title": "Տաք բաճկոններ և ժիլետ", "picture": "cream_b_t"},
+  {"key": "tops", "title": "Բլուզներ", "picture": "whitezip"},
+  {"key": "sport", "title": "Սպորտային տաբատներ", "picture": "blackset_b"},
+  {"key": "trousers", "title": "Տաբատներ և շորտեր", "picture": "maroon2"}
+ ],
+ "products": [
+  {"picture": "navyzip_t", "name": "Մուգ կապույտ բաճկոն", "size": "M–XXL", "code": "2111", "category": "jackets"},
+  {"picture": "brownzip_t", "name": "Շագանակագույն բաճկոն", "size": "M–XXL", "code": "2111", "category": "jackets"},
+  {"picture": "corset_t", "name": "Գլխարկով բլուզ կորսետով", "size": "", "code": "6396", "category": "jackets"},
+  {"picture": "blackset_t", "name": "Սև բաճկոն բաց գծերով", "size": "", "code": "6506", "category": "jackets"},
+  {"picture": "dots_t", "name": "Սև բաճկոն շղթայով", "size": "ստանդարտ", "code": "240-18", "category": "jackets"},
+  {"picture": "cream_b_t", "name": "Կաթնագույն տաք բաճկոն", "size": "", "code": "61023", "category": "warm"},
+  {"picture": "brown9339_t", "name": "Շագանակագույն տաք բաճկոն", "size": "ստանդարտ", "code": "9339", "category": "warm"},
+  {"picture": "black3_b_t", "name": "Սև տաք բաճկոն", "size": "", "code": "235-27", "category": "warm"},
+  {"picture": "dots_v", "name": "Սև կետավոր ժիլետ", "size": "ստանդարտ", "code": "240-18", "category": "warm"},
+  {"picture": "whitezip", "name": "Սպիտակ բլուզ շղթայով", "size": "", "code": "268350", "category": "tops"},
+  {"picture": "blackzip", "name": "Սև բլուզ շղթայով", "size": "", "code": "268350", "category": "tops"},
+  {"picture": "whitetrim", "name": "Սպիտակ բլուզ սև եզրերով", "size": "", "code": "3290", "category": "tops"},
+  {"picture": "blacktrim", "name": "Սև բլուզ սպիտակ եզրերով", "size": "", "code": "3290", "category": "tops"},
+  {"picture": "navyzip_b", "name": "Մուգ կապույտ տաբատ", "size": "M–XXL", "code": "2111", "category": "sport"},
+  {"picture": "cream_b_b", "name": "Կաթնագույն տաբատ", "size": "", "code": "61023", "category": "sport"},
+  {"picture": "brownzip_b", "name": "Շագանակագույն տաբատ", "size": "M–XXL", "code": "2111", "category": "sport"},
+  {"picture": "blackset_b", "name": "Սև տաբատ բաց գծերով", "size": "", "code": "6506", "category": "sport"},
+  {"picture": "corset_b", "name": "Կապույտ լայն տաբատ", "size": "", "code": "6396", "category": "sport"},
+  {"picture": "brown9339_b", "name": "Շագանակագույն տաք տաբատ", "size": "ստանդարտ", "code": "9339", "category": "sport"},
+  {"picture": "black3_b_b", "name": "Սև սպորտային տաբատ", "size": "", "code": "235-27", "category": "sport"},
+  {"picture": "whitetop", "name": "Սև դասական տաբատ", "size": "S–XL", "code": "", "category": "trousers"},
+  {"picture": "maroon2", "name": "Կանաչավուն շորտ-կիսաշրջազգեստ", "size": "S–XL", "code": "6007", "category": "trousers"},
+  {"picture": "olive", "name": "Սև լայն տաբատ կոճակներով", "size": "S–XL", "code": "", "category": "trousers"},
+  {"picture": "maroon1", "name": "Սև շորտ-կիսաշրջազգեստ", "size": "S–XL", "code": "6007", "category": "trousers"}
+ ],
+ "homeRails": {"tops": ["cream_b_t", "navyzip_t", "whitezip", "brown9339_t", "corset_t", "blackset_t"], "bottoms": ["cream_b_b", "navyzip_b", "whitetop", "brown9339_b", "maroon2", "blackset_b"]},
+ "sets": [
+  {"key": "brown", "title": "Շագանակագույն տաք կոմպլեկտ", "top": "brown9339_t", "bottom": "brown9339_b"},
+  {"key": "cream", "title": "Կաթնագույն կոմպլեկտ", "top": "cream_b_t", "bottom": "cream_b_b"},
+  {"key": "black", "title": "Սև տաք կոմպլեկտ", "top": "black3_b_t", "bottom": "black3_b_b"},
+  {"key": "lines", "title": "Սև կոմպլեկտ բաց գծերով", "top": "blackset_t", "bottom": "blackset_b"}
+ ],
+ "shops": [
+  {"address": "Խորենացի 28/4", "hours": "10:00–20:00", "phones": ["010 54-54-99", "098 54-54-99"], "instagram": "monangel._", "map": "Yerevan Khorenatsi 28/4"},
+  {"address": "Րաֆֆու 39/14", "hours": "11:00–21:00", "phones": ["096 54-54-99"], "instagram": "monangel.evn", "map": "Yerevan Raffi 39/14"}
+ ]
+}
